@@ -1,0 +1,34 @@
+USE [master]
+GO
+
+CREATE DATABASE SelfFinance
+GO
+
+USE SelfFinance
+GO
+
+CREATE TABLE IncomeCategories(
+	[Name] VARCHAR(225) PRIMARY KEY NOT NULL
+)
+GO
+
+CREATE TABLE Incomes(
+	Id UNIQUEIDENTIFIER PRIMARY KEY NOT NULL,
+	[Date] DATE NOT NULL,
+	IncomeCategory VARCHAR(225),
+	Amount DECIMAL NOT NULL,
+	FOREIGN KEY (IncomeCategory) REFERENCES IncomeCategories([Name]) ON DELETE SET NULL
+)
+
+CREATE TABLE ExpenseCategories(
+	[Name] VARCHAR(225) PRIMARY KEY NOT NULL
+)
+GO
+
+CREATE TABLE Expenses(
+	Id UNIQUEIDENTIFIER PRIMARY KEY NOT NULL,
+	[Date] DATE NOT NULL,
+	ExpenseCategory VARCHAR(225),
+	Amount DECIMAL NOT NULL,
+	FOREIGN KEY (ExpenseCategory) REFERENCES ExpenseCategories([Name]) ON DELETE SET NULL
+)
