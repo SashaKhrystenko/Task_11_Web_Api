@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Microsoft.EntityFrameworkCore;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Task_11.Databases.Interfaces;
@@ -21,19 +22,54 @@ namespace Task_11.Repositories
             _selfFinanceDbContext = selfFinanceDbContext;
         }
 
-        public IReadOnlyList<ExpenseEntity> GetAll()
+        public IReadOnlyList<ExpenseEntity> GetAll(bool includeAdditionalData)
         {
+            if (includeAdditionalData)
+            {
+                return _selfFinanceDbContext.Expenses
+                    .Include(expense => expense.ExpenseCategory)
+                    .ToArray()
+                ;
+            }
+
             return _selfFinanceDbContext.Expenses.ToArray();
         }
 
-        public IReadOnlyList<ExpenseEntity> Find(Func<ExpenseEntity, bool> func)
+        public IReadOnlyList<ExpenseEntity> Find(Func<ExpenseEntity, bool> predicate, bool includeAdditionalData)
         {
-            if (func == null)
+            if (predicate == null)
             {
-                throw new ArgumentNullException(nameof(func), $"{nameof(func)} is null.");
+                throw new ArgumentNullException(nameof(predicate), $"{nameof(predicate)} is null.");
             }
 
-            return _selfFinanceDbContext.Expenses.Where(func).ToArray();
+            if (includeAdditionalData)
+            {
+                return _selfFinanceDbContext.Expenses
+                    .Include(expense => expense.ExpenseCategory)
+                    .Where(predicate)
+                    .ToArray()
+                ;
+            }
+
+            return _selfFinanceDbContext.Expenses.Where(predicate).ToArray();
+        }
+
+        public ExpenseEntity FirstOrDefault(Func<ExpenseEntity, bool> predicate, bool includeAdditionalData)
+        {
+            if (predicate == null)
+            {
+                throw new ArgumentNullException(nameof(predicate), $"{nameof(predicate)} is null.");
+            }
+
+            if (includeAdditionalData)
+            {
+                return _selfFinanceDbContext.Expenses
+                    .Include(expense => expense.ExpenseCategory)
+                    .FirstOrDefault(predicate)
+                ;
+            }
+
+            return _selfFinanceDbContext.Expenses.FirstOrDefault(predicate);
         }
 
         public void Add(ExpenseEntity expense)

@@ -9,7 +9,12 @@ namespace Task_11.Databases.EntityConfiguretions
         public void Configure(EntityTypeBuilder<ExpenseCategoryEntity> builder)
         {
             builder
-                .HasKey(category => category.Name)
+                .HasKey(category => category.Id)
+            ;
+
+            builder
+                .Property(category => category.Name)
+                .IsRequired()
             ;
         }
     }

@@ -26,6 +26,16 @@ namespace Task_11.Repositories
             return _selfFinanceDbContext.ExpenseCategories.ToArray();
         }
 
+        public ExpenseCategoryEntity FirstOrDefault(Func<ExpenseCategoryEntity, bool> predicate)
+        {
+            if (predicate == null)
+            {
+                throw new ArgumentNullException(nameof(predicate), $"{nameof(predicate)} is null.");
+            }
+
+            return _selfFinanceDbContext.ExpenseCategories.FirstOrDefault(predicate);
+        }
+
         public void Add(ExpenseCategoryEntity expenseCategory)
         {
             if (expenseCategory == null)

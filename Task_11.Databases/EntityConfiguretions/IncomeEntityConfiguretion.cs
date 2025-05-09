@@ -18,7 +18,7 @@ namespace Task_11.Databases.EntityConfiguretions
             ;
 
             builder
-                .Property(income => income.Category)
+                .Property(income => income.IncomeCategory)
                 .IsRequired()
             ;
 
@@ -28,9 +28,9 @@ namespace Task_11.Databases.EntityConfiguretions
             ;
 
             builder
-                .HasOne(income => income.Category)
+                .HasOne(income => income.IncomeCategory)
                 .WithMany(category => category.Incomes)
-                .HasForeignKey(income => income.IncomeCategory)
+                .HasForeignKey(income => income.IncomeCategoryId)
                 .OnDelete(DeleteBehavior.SetNull)
             ;
         }

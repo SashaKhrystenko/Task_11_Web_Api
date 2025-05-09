@@ -18,7 +18,7 @@ namespace Task_11.Databases.EntityConfiguretions
             ;
 
             builder
-                .Property(expanse => expanse.Category)
+                .Property(expanse => expanse.ExpenseCategory)
                 .IsRequired()
             ;
 
@@ -28,9 +28,9 @@ namespace Task_11.Databases.EntityConfiguretions
             ;
 
             builder
-                .HasOne(expense => expense.Category)
+                .HasOne(expense => expense.ExpenseCategory)
                 .WithMany(category => category.Expenses)
-                .HasForeignKey(expense => expense.ExpenseCategory)
+                .HasForeignKey(expense => expense.ExpenseCategoryId)
                 .OnDelete(DeleteBehavior.SetNull)
             ;
         }
