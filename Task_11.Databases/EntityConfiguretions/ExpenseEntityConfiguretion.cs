@@ -18,11 +18,6 @@ namespace Task_11.Databases.EntityConfiguretions
             ;
 
             builder
-                .Property(expanse => expanse.ExpenseCategory)
-                .IsRequired()
-            ;
-
-            builder
                 .Property(expanse => expanse.Amount)
                 .IsRequired()
             ;

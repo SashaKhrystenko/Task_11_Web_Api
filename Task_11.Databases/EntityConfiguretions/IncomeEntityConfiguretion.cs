@@ -18,11 +18,6 @@ namespace Task_11.Databases.EntityConfiguretions
             ;
 
             builder
-                .Property(income => income.IncomeCategory)
-                .IsRequired()
-            ;
-
-            builder
                 .Property(income => income.Amount)
                 .IsRequired()
             ;

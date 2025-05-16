@@ -1,5 +1,15 @@
+using Microsoft.AspNetCore.Builder;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
+using System.IO;
 using Task_11.Databases;
+using Task_11.Databases.Interfaces;
+using Task_11.Repositories;
+using Task_11.Repositories.Interfaces;
+using Task_11.Services;
+using Task_11.Services.Interfaces;
 
 namespace Task_11
 {
@@ -30,6 +40,18 @@ namespace Task_11
             {
                 options.UseSqlServer(configuration.GetConnectionString("SelfFinanceConnection"));
             });
+
+            services.AddScoped<ISelfFinanceDbContext, SelfFinanceDbContext>();
+
+            services.AddScoped<IExpenseCategoryRepository, ExpenseCategoryRepository>();
+            services.AddScoped<IExpenseRepository, ExpenseRepository>();
+            services.AddScoped<IIncomeCategoryRepository, IncomeCategoryRepository>();
+            services.AddScoped<IIncomeRepository, IncomeRepository>();
+
+            services.AddScoped<IExpenseCategoryService, ExpenseCategoryService>();
+            services.AddScoped<IExpenseService, ExpenseService>();
+            services.AddScoped<IIncomeCategoryService, IncomeCategoryService>();
+            services.AddScoped<IIncomeService, IncomeService>();
 
             services.AddControllers();
 
