@@ -22,14 +22,26 @@ namespace Task_11.Controllers
             _expenseService = expenseService;
         }
 
+        /// <summary>
+        /// Retrieves all expenses.
+        /// </summary>
+        /// <returns>A list of expense records.</returns>
+        /// <response code="200">Returns the list of expenses.</response>
         [HttpGet("get-all-expenses")]
-        public IReadOnlyList<ExpenseModel> GetAllIncomes()
+        public IReadOnlyList<ExpenseModel> GetAllExpenses()
         {
             return _expenseService.GetAll();
         }
 
-        [HttpPost("add-income")]
-        public IActionResult AddIncome([FromForm] ExpenseModel model)
+        /// <summary>
+        /// Adds a new expense.
+        /// </summary>
+        /// <param name="model">The expense model to add.</param>
+        /// <returns>A success message if the expense was added.</returns>
+        /// <response code="200">The expense was successfully added.</response>
+        /// <response code="400">The model is null or invalid.</response>
+        [HttpPost("add-expense")]
+        public IActionResult AddExpense([FromForm] ExpenseModel model)
         {
             if (model == null)
             {
@@ -41,8 +53,15 @@ namespace Task_11.Controllers
             return Ok("Expense was added.");
         }
 
+        /// <summary>
+        /// Updates an existing expense.
+        /// </summary>
+        /// <param name="model">The updated expense model.</param>
+        /// <returns>A success message if the expense was updated.</returns>
+        /// <response code="200">The expense was successfully updated.</response>
+        /// <response code="400">The model is null or invalid.</response>
         [HttpPatch("update-expense")]
-        public IActionResult UpdateIncome([FromBody] ExpenseModel model)
+        public IActionResult UpdateExpense([FromBody] ExpenseModel model)
         {
             if (model == null)
             {
@@ -54,8 +73,15 @@ namespace Task_11.Controllers
             return Ok("Expense was updated.");
         }
 
+        /// <summary>
+        /// Deletes an expense.
+        /// </summary>
+        /// <param name="model">The expense model to delete.</param>
+        /// <returns>A success message if the expense was deleted.</returns>
+        /// <response code="200">The expense was successfully deleted.</response>
+        /// <response code="400">The model is null or invalid.</response>
         [HttpDelete("delete-expense")]
-        public IActionResult DeleteIncome([FromBody] ExpenseModel model)
+        public IActionResult DeleteExpense([FromBody] ExpenseModel model)
         {
             if (model == null)
             {

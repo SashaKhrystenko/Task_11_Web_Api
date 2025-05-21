@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Task_11.Entities;
 using Task_11.Models;
 using Task_11.Repositories.Interfaces;
+using Task_11.Services.Exceptions;
 using Task_11.Services.Interfaces;
 using Task_11.Services.Mappers;
 
@@ -69,7 +70,7 @@ namespace Task_11.Services
 
             if (categoryEntity == null)
             {
-                throw new ArgumentException($"Income category '{incomeModel.Category}' doesn't exist.", nameof(incomeModel)); //TODO: замінити на підходяще виключення
+                throw new EntityNotFoundException($"Income category '{incomeModel.Category}' doesn't exist.");
             }
 
             _incomeRepository.Add(_incomeMapper.GetEntity(incomeModel, categoryEntity));
@@ -86,7 +87,7 @@ namespace Task_11.Services
 
             if (incomeEntity == null)
             {
-                throw new ArgumentException($"Income doesn't exist.", nameof(incomeModel)); //TODO: замінити на підходяще виключення
+                throw new EntityNotFoundException($"Income doesn't exist.");
             }
 
             _incomeRepository.Delete(incomeEntity);
@@ -103,14 +104,14 @@ namespace Task_11.Services
 
             if (incomeEntity == null)
             {
-                throw new ArgumentException($"Income doesn't exist.", nameof(incomeModel)); //TODO: замінити на підходяще виключення
+                throw new EntityNotFoundException($"Income doesn't exist.");
             }
 
             IncomeCategoryEntity incomeCategory = _incomeCategoryRepository.FirstOrDefault(category => category.Name == incomeModel.Category);
 
             if (incomeCategory == null)
             {
-                throw new ArgumentException($"Expense category '{incomeModel.Category}' doesn't exist.", nameof(incomeCategory)); //TODO: замінити на підходяще виключення
+                throw new EntityNotFoundException($"Income category '{incomeModel.Category}' doesn't exist.");
             }
 
             incomeEntity.Date = incomeModel.Date;

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Task_11.Entities;
 using Task_11.Models;
 using Task_11.Repositories.Interfaces;
+using Task_11.Services.Exceptions;
 using Task_11.Services.Interfaces;
 using Task_11.Services.Mappers;
 
@@ -51,7 +52,7 @@ namespace Task_11.Services
 
             if (incomeCategoryEntity == null)
             {
-                throw new ArgumentException($"Expense category '{incomeCategoryEntity.Name}' doesn't exist.", nameof(incomeCategoryEntity)); //TODO: замінити на підходяще виключення
+                throw new EntityNotFoundException($"Income category '{incomeCategoryEntity.Name}' doesn't exist.");
             }
 
             _incomeCategoryRepository.Delete(incomeCategoryEntity);
@@ -68,7 +69,7 @@ namespace Task_11.Services
 
             if (incomeCategoryEntity == null)
             {
-                throw new ArgumentException($"Expense category '{incomeCategoryEntity.Name}' doesn't exist.", nameof(incomeCategoryEntity)); //TODO: замінити на підходяще виключення
+                throw new EntityNotFoundException($"Income category '{incomeCategoryEntity.Name}' doesn't exist.");
             }
 
             incomeCategoryEntity.Name = incomeCategoryModel.Name;

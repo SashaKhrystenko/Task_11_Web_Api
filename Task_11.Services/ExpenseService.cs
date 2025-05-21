@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Task_11.Entities;
 using Task_11.Models;
 using Task_11.Repositories.Interfaces;
+using Task_11.Services.Exceptions;
 using Task_11.Services.Interfaces;
 using Task_11.Services.Mappers;
 
@@ -71,7 +72,7 @@ namespace Task_11.Services
 
             if (expenseCategoryEntity == null)
             {
-                throw new ArgumentException($"Expense category '{expenseModel.Category}' doesn't exist.", nameof(expenseModel)); //TODO: замінити на підходяще виключення
+                throw new EntityNotFoundException($"Expense category '{expenseModel.Category}' doesn't exist.");
             }
 
             _expenseRepository.Add(_expenseMapper.GetEntity(expenseModel, expenseCategoryEntity));
@@ -88,7 +89,7 @@ namespace Task_11.Services
 
             if (expenseEntity == null)
             {
-                throw new ArgumentException($"Expense doesn't exist.", nameof(expenseModel)); //TODO: замінити на підходяще виключення
+                throw new EntityNotFoundException($"Expense doesn't exist.");
             }
 
             _expenseRepository.Delete(expenseEntity);
@@ -105,14 +106,14 @@ namespace Task_11.Services
 
             if (expenseEntity == null)
             {
-                throw new ArgumentException("Expense doesn't exist.", nameof(expenseModel)); //TODO: замінити на підходяще виключення
+                throw new EntityNotFoundException("Expense doesn't exist.");
             }
 
             ExpenseCategoryEntity expenseCategoryEntity = _expenseCategoryRepository.FirstOrDefault(category => category.Name == expenseModel.Category);
 
             if (expenseCategoryEntity == null)
             {
-                throw new ArgumentException($"Expense category '{expenseModel.Category}' doesn't exist.", nameof(expenseModel)); //TODO: замінити на підходяще виключення
+                throw new EntityNotFoundException($"Expense category '{expenseModel.Category}' doesn't exist.");
             }
 
             expenseEntity.Date = expenseModel.Date;
