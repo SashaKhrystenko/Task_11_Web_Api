@@ -16,7 +16,7 @@ namespace Task_11.Services.Mappers
 
             return new IncomeCategoryEntity()
             {
-                Id = Guid.NewGuid(),
+                Id = model.Id,
                 Name = model.Name
             };
         }

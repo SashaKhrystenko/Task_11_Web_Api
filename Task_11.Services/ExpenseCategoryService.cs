@@ -31,6 +31,16 @@ namespace Task_11.Services
             return _expenseCategoryMapper.GetModels(_expenseCategoryRepository.GetAll());
         }
 
+        public bool Exist(string categoryName)
+        {
+            if (string.IsNullOrWhiteSpace(categoryName))
+            {
+                throw new ArgumentException($"{nameof(categoryName)} is null or white space.");
+            }
+
+            return _expenseCategoryRepository.FirstOrDefault(category => category.Name == categoryName) != null;
+        }
+
         public void Add(ExpenseCategoryModel expenseCategoryModel)
         {
             if (expenseCategoryModel == null)

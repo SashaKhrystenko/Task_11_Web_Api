@@ -31,6 +31,16 @@ namespace Task_11.Services
             return _incomeCategoryMapper.GetModels(_incomeCategoryRepository.GetAll());
         }
 
+        public bool Exist(string categoryName)
+        {
+            if (string.IsNullOrWhiteSpace(categoryName))
+            {
+                throw new ArgumentException($"{nameof(categoryName)} is null or white space.");
+            }
+
+            return _incomeCategoryRepository.FirstOrDefault(category => category.Name == categoryName) != null;
+        }
+
         public void Add(IncomeCategoryModel incomeCategoryModel)
         {
             if (incomeCategoryModel == null)

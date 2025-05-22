@@ -36,17 +36,29 @@ namespace Task_11.Controllers
         /// <summary>
         /// Adds a new income category.
         /// </summary>
-        /// <param name="model">The income category model to add.</param>
+        /// <param name="name">The income category name.</param>
         /// <returns>A success message if the category was added.</returns>
         /// <response code="200">The income category was successfully added.</response>
-        /// <response code="400">The model is null or invalid.</response>
+        /// <response code="400">Entered invalid data</response>
+        /// <response code="500">Internal server error.</response>
         [HttpPost("add-income-category")]
-        public IActionResult AddExpenseCategory([FromForm] IncomeCategoryModel model)
+        public IActionResult AddExpenseCategory([FromForm] string name)
         {
-            if (model == null)
+            if (string.IsNullOrWhiteSpace(name))
             {
-                throw new ArgumentException(nameof(model), $"{nameof(model)} is null.");
+                return BadRequest($"{nameof(name)} is null or white space.");
             }
+
+            if (_incomeCategoryService.Exist(name))
+            {
+                return BadRequest($"Category {name} is already exists.");
+            }
+
+            IncomeCategoryModel model = new()
+            {
+                Id = Guid.NewGuid(),
+                Name = name
+            };
 
             _incomeCategoryService.Add(model);
 
@@ -60,12 +72,23 @@ namespace Task_11.Controllers
         /// <returns>A success message if the category was updated.</returns>
         /// <response code="200">The income category was successfully updated.</response>
         /// <response code="400">The model is null or invalid.</response>
+        /// <response code="500">Internal server error.</response>
         [HttpPatch("update-income-category")]
         public IActionResult UpdateExpenseCategory([FromBody] IncomeCategoryModel model)
         {
             if (model == null)
             {
-                throw new ArgumentException(nameof(model), $"{nameof(model)} is null.");
+                return BadRequest($"{nameof(model)} is null.");
+            }
+
+            if (string.IsNullOrWhiteSpace(model.Name))
+            {
+                return BadRequest($"{model.Name} is null or white space.");
+            }
+
+            if (_incomeCategoryService.Exist(model.Name))
+            {
+                return BadRequest($"Category {model.Name} is already exists.");
             }
 
             _incomeCategoryService.Update(model);
@@ -79,13 +102,14 @@ namespace Task_11.Controllers
         /// <param name="model">The income category model to delete.</param>
         /// <returns>A success message if the category was deleted.</returns>
         /// <response code="200">The income category was successfully deleted.</response>
-        /// <response code="400">The model is null or invalid.</response>
+        /// <response code="400">The model is null.</response>
+        /// <response code="500">Internal server error.</response>
         [HttpDelete("delete-income-category")]
         public IActionResult DeleteExpenseCategory([FromBody] IncomeCategoryModel model)
         {
             if (model == null)
             {
-                throw new ArgumentException(nameof(model), $"{nameof(model)} is null.");
+                return BadRequest($"{nameof(model)} is null.");
             }
 
             _incomeCategoryService.Delete(model);
