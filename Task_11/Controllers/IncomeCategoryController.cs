@@ -1,6 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using System;
-using System.Collections.Generic;
 using Task_11.Models;
 using Task_11.Services.Interfaces;
 
@@ -27,10 +26,11 @@ namespace Task_11.Controllers
         /// </summary>
         /// <returns>A list of income categories.</returns>
         /// <response code="200">Returns the list of income categories.</response>
+        /// <response code="500">Internal server error.</response>
         [HttpGet("get-all-income-categories")]
-        public IReadOnlyList<IncomeCategoryModel> GetAllExpenseCategories()
+        public IActionResult GetAllExpenseCategories()
         {
-            return _incomeCategoryService.GetAll();
+            return Ok(_incomeCategoryService.GetAll());
         }
 
         /// <summary>

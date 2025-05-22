@@ -33,13 +33,16 @@ namespace Task_11.Controllers
         /// <param name="date">The date for which to generate the report.</param>
         /// <returns>A financial report containing incomes and expenses for the specified date.</returns>
         /// <response code="200">The daily financial report was successfully generated.</response>
+        /// <response code="500">Internal server error.</response>
         [HttpGet("get-daily-report")]
-        public FinancialReportResult GetDailyReport([FromQuery] DateOnly date)
+        public IActionResult GetDailyReport([FromQuery] DateOnly date)
         {
-            return new FinancialReportResult(
+            FinancialReportResult reportResult = new(
                 incomes: _incomeService.GetIncomesByDate(date),
                 expenses: _expenseService.GetExpensesByDate(date)
             );
+
+            return Ok(reportResult);
         }
 
         /// <summary>
@@ -49,13 +52,16 @@ namespace Task_11.Controllers
         /// <param name="endDate">The end date of the report period.</param>
         /// <returns>A financial report containing incomes and expenses for the specified period.</returns>
         /// <response code="200">The financial report for the date range was successfully generated.</response>
+        /// <response code="500">Internal server error.</response>
         [HttpGet("get-date-period-report")]
-        public FinancialReportResult GetDatePeriodReport([FromQuery] DateOnly startDate, DateOnly endDate)
+        public IActionResult GetDatePeriodReport([FromQuery] DateOnly startDate, DateOnly endDate)
         {
-            return new FinancialReportResult(
+            FinancialReportResult reportResult = new(
                 incomes: _incomeService.GetIncomesByDateRange(startDate, endDate),
                 expenses: _expenseService.GetExpensesByDateRange(startDate, endDate)
             );
+
+            return Ok(reportResult);
         }
     }
 }
