@@ -1,5 +1,7 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
 using System;
+using System.Collections.Generic;
 using Task_11.Models;
 using Task_11.Services.Interfaces;
 
@@ -34,10 +36,34 @@ namespace Task_11.Controllers
         /// <returns>A list of income records.</returns>
         /// <response code="200">Returns the list of incomes.</response>
         /// <response code="500">Internal server error.</response>
+        [ProducesResponseType(typeof(IReadOnlyList<IncomeModel>), StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
         [HttpGet("get-all-incomes")]
         public IActionResult GetAllIncomes()
         {
             return Ok(_incomeService.GetAll());
+        }
+
+        /// <summary>
+        /// Retrieves income by id.
+        /// </summary>
+        /// <returns>Returns income by id.</returns>
+        /// <response code="200">Income by id.</response>
+        /// <response code="400">Income with that id doesn't exist.</response>
+        /// <response code="500">Internal server error.</response>
+        [ProducesResponseType(typeof(IncomeModel), StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+        [HttpGet("get-income-by-id")]
+        public IActionResult GetIncomeById(Guid id)
+        {
+            IncomeModel income = _incomeService.GetByIdOrDefault(id);
+
+            if (income == null)
+            {
+                return BadRequest($"Income with '{id}' id doesn't exist.");
+            }
+
+            return Ok(income);
         }
 
         /// <summary>
@@ -49,6 +75,9 @@ namespace Task_11.Controllers
         /// <response code="200">The income was successfully added.</response>
         /// <response code="400">The model is null or invalid.</response>
         /// <response code="500">Internal server error.</response>
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
         [HttpPost("add-income")]
         public IActionResult AddIncome([FromForm] string category, decimal amount)
         {
@@ -88,6 +117,9 @@ namespace Task_11.Controllers
         /// <response code="200">The income was successfully updated.</response>
         /// <response code="400">The model is null or invalid.</response>
         /// <response code="500">Internal server error.</response>
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
         [HttpPatch("update-income")]
         public IActionResult UpdateIncome([FromBody] IncomeModel model)
         {
@@ -124,6 +156,9 @@ namespace Task_11.Controllers
         /// <response code="200">The income was successfully deleted.</response>
         /// <response code="400">The model is null or invalid.</response>
         /// <response code="500">Internal server error.</response>
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
         [HttpDelete("delete-income")]
         public IActionResult DeleteIncome([FromBody] IncomeModel model)
         {

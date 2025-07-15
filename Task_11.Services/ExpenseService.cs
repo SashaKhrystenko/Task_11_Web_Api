@@ -61,6 +61,18 @@ namespace Task_11.Services
             return _expenseMapper.GetModels(expenseEntities);
         }
 
+        public ExpenseModel GetByIdOrDefault(Guid id)
+        {
+            ExpenseEntity expense = _expenseRepository.FirstOrDefault(expense => expense.Id == id, includeAdditionalData: true);
+
+            if (expense == null)
+            {
+                return null;
+            }
+
+            return _expenseMapper.GetModel(expense);
+        }
+
         public void Add(ExpenseModel expenseModel)
         {
             if (expenseModel == null)

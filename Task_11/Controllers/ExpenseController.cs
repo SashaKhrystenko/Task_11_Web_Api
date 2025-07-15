@@ -1,5 +1,7 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
 using System;
+using System.Collections.Generic;
 using Task_11.Models;
 using Task_11.Services.Interfaces;
 
@@ -34,10 +36,34 @@ namespace Task_11.Controllers
         /// <returns>A list of expense records.</returns>
         /// <response code="200">Returns the list of expenses.</response>
         /// <response code="500">Internal server error.</response>
+        [ProducesResponseType(typeof(IReadOnlyList<ExpenseModel>), StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
         [HttpGet("get-all-expenses")]
         public IActionResult GetAllExpenses()
         {
             return Ok(_expenseService.GetAll());
+        }
+
+        /// <summary>
+        /// Retrieves expense by id.
+        /// </summary>
+        /// <returns>Returns expense by id.</returns>
+        /// <response code="200">Returns expense by id.</response>
+        /// <response code="400">Expense with that id doesn't exist.</response>
+        /// <response code="500">Internal server error.</response>
+        [ProducesResponseType(typeof(ExpenseModel), StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+        [HttpGet("get-expense-by-id")]
+        public IActionResult GetExpenseById(Guid id)
+        {
+            ExpenseModel expense = _expenseService.GetByIdOrDefault(id);
+
+            if (expense == null)
+            {
+                return BadRequest($"Expense with '{id}' id doesn't exist.");
+            }
+
+            return Ok(expense);
         }
 
         /// <summary>
@@ -49,6 +75,9 @@ namespace Task_11.Controllers
         /// <response code="200">The expense was successfully added.</response>
         /// <response code="400">Entered invalid data.</response>
         /// <response code="500">Internal server error.</response>
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
         [HttpPost("add-expense")]
         public IActionResult AddExpense([FromForm] string category, decimal amount)
         {
@@ -88,6 +117,9 @@ namespace Task_11.Controllers
         /// <response code="200">The expense was successfully updated.</response>
         /// <response code="400">The model is null or invalid.</response>
         /// <response code="500">Internal server error.</response>
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
         [HttpPatch("update-expense")]
         public IActionResult UpdateExpense([FromBody] ExpenseModel model)
         {
@@ -124,6 +156,9 @@ namespace Task_11.Controllers
         /// <response code="200">The expense was successfully deleted.</response>
         /// <response code="400">The model is null.</response>
         /// <response code="500">Internal server error.</response>
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
         [HttpDelete("delete-expense")]
         public IActionResult DeleteExpense([FromBody] ExpenseModel model)
         {

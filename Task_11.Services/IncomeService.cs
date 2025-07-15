@@ -59,6 +59,18 @@ namespace Task_11.Services
             return _incomeMapper.GetModels(incomeEntities);
         }
 
+        public IncomeModel GetByIdOrDefault(Guid id)
+        {
+            IncomeEntity income = _incomeRepository.FirstOrDefault(income => income.Id == id, includeAdditionalData: true);
+
+            if (income == null)
+            {
+                return null;
+            }
+
+            return _incomeMapper.GetModel(income);
+        }
+
         public void Add(IncomeModel incomeModel)
         {
             if (incomeModel == null)

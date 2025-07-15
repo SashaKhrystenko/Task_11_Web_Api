@@ -31,6 +31,18 @@ namespace Task_11.Services
             return _expenseCategoryMapper.GetModels(_expenseCategoryRepository.GetAll());
         }
 
+        public ExpenseCategoryModel GetByIdOrDefault(Guid id)
+        {
+            ExpenseCategoryEntity expenseCategory = _expenseCategoryRepository.FirstOrDefault(expenseCategory => expenseCategory.Id == id);
+
+            if (expenseCategory == null)
+            {
+                return null;
+            }
+
+            return _expenseCategoryMapper.GetModel(expenseCategory);
+        }
+
         public bool Exist(string categoryName)
         {
             if (string.IsNullOrWhiteSpace(categoryName))

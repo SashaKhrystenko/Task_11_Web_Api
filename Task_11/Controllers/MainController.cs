@@ -1,5 +1,7 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
 using System;
+using System.Collections.Generic;
 using Task_11.Services.Interfaces;
 using Task_11.Structures;
 
@@ -34,6 +36,8 @@ namespace Task_11.Controllers
         /// <returns>A financial report containing incomes and expenses for the specified date.</returns>
         /// <response code="200">The daily financial report was successfully generated.</response>
         /// <response code="500">Internal server error.</response>
+        [ProducesResponseType(typeof(FinancialReportResult), StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
         [HttpGet("get-daily-report")]
         public IActionResult GetDailyReport([FromQuery] DateOnly date)
         {
@@ -53,6 +57,8 @@ namespace Task_11.Controllers
         /// <returns>A financial report containing incomes and expenses for the specified period.</returns>
         /// <response code="200">The financial report for the date range was successfully generated.</response>
         /// <response code="500">Internal server error.</response>
+        [ProducesResponseType(typeof(IReadOnlyList<FinancialReportResult>), StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
         [HttpGet("get-date-period-report")]
         public IActionResult GetDatePeriodReport([FromQuery] DateOnly startDate, DateOnly endDate)
         {
