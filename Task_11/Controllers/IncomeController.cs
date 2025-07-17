@@ -2,6 +2,8 @@
 using Microsoft.AspNetCore.Mvc;
 using System;
 using System.Collections.Generic;
+using System.Linq;
+using Task_11.Enums.SortFiters;
 using Task_11.Models;
 using Task_11.Services.Interfaces;
 
@@ -42,6 +44,36 @@ namespace Task_11.Controllers
         public IActionResult GetAllIncomes()
         {
             return Ok(_incomeService.GetAll());
+        }
+
+        /// <summary>
+        /// Retrieves sorted incomes.
+        /// </summary>
+        /// <returns>A list of sorted of income records.</returns>
+        /// <response code="200">Returns the list of sorted incomes.</response>
+        /// <response code="500">Internal server error.</response>
+        [ProducesResponseType(typeof(IReadOnlyList<IncomeModel>), StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+        [HttpGet("get-sorted-incomes")]
+        public IActionResult GetSortedExpenses(IncomeFilter incomeFilter, bool byDescending)
+        {
+            IReadOnlyList<IncomeModel> incomes = _incomeService.GetAll();
+
+            IEnumerable<IncomeModel> sortedExpenses = incomeFilter switch
+            {
+                IncomeFilter.None => incomes,
+                IncomeFilter.Date => incomes.OrderBy(income => income.Date),
+                IncomeFilter.Category => incomes.OrderBy(income => income.Category),
+                IncomeFilter.Amount => incomes.OrderBy(income => income.Amount),
+                _ => throw new NotImplementedException()
+            };
+
+            if (byDescending)
+            {
+                return Ok(sortedExpenses.Reverse());
+            }
+
+            return Ok(sortedExpenses);
         }
 
         /// <summary>

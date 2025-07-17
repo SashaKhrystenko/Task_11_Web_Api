@@ -2,6 +2,8 @@
 using Microsoft.AspNetCore.Mvc;
 using System;
 using System.Collections.Generic;
+using System.Linq;
+using Task_11.Enums.SortFiters;
 using Task_11.Models;
 using Task_11.Services.Interfaces;
 
@@ -42,6 +44,36 @@ namespace Task_11.Controllers
         public IActionResult GetAllExpenses()
         {
             return Ok(_expenseService.GetAll());
+        }
+
+        /// <summary>
+        /// Retrieves sorted expenses.
+        /// </summary>
+        /// <returns>A list of sorted of expense records.</returns>
+        /// <response code="200">Returns the list of sorted expenses.</response>
+        /// <response code="500">Internal server error.</response>
+        [ProducesResponseType(typeof(IReadOnlyList<ExpenseModel>), StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+        [HttpGet("get-sorted-expenses")]
+        public IActionResult GetSortedExpenses(ExpenseFilter expenseFilter, bool byDescending)
+        {
+            IReadOnlyList<ExpenseModel> expenses = _expenseService.GetAll();
+
+            IEnumerable<ExpenseModel> sortedExpenses = expenseFilter switch
+            {
+                ExpenseFilter.None => expenses,
+                ExpenseFilter.Date => expenses.OrderBy(expense => expense.Date),
+                ExpenseFilter.Category => expenses.OrderBy(expense => expense.Category),
+                ExpenseFilter.Amount => expenses.OrderBy(expense => expense.Amount),
+                _ => throw new NotImplementedException()
+            };
+
+            if (byDescending)
+            {
+                return Ok(sortedExpenses.Reverse());
+            }
+
+            return Ok(sortedExpenses);
         }
 
         /// <summary>

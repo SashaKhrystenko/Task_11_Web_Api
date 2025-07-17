@@ -2,6 +2,8 @@
 using Microsoft.AspNetCore.Mvc;
 using System;
 using System.Collections.Generic;
+using System.Linq;
+using Task_11.Enums.SortFiters;
 using Task_11.Models;
 using Task_11.Services.Interfaces;
 
@@ -34,6 +36,34 @@ namespace Task_11.Controllers
         public IActionResult GetAllExpenseCategories()
         {
             return Ok(_expenseCategoryService.GetAll());
+        }
+
+        /// <summary>
+        /// Retrieves sorted expense categories.
+        /// </summary>
+        /// <returns>A list of sorted expense categories.</returns>
+        /// <response code="200">Returns the list of sorted expense categories.</response>
+        /// <response code="500">Internal server error.</response>
+        [ProducesResponseType(typeof(IReadOnlyList<ExpenseCategoryModel>), StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+        [HttpGet("get-sorted-expense-categories")]
+        public IActionResult GetSortedExpenses(ExpenseCategoryFilter expenseCategoryFilter, bool byDescending)
+        {
+            IReadOnlyList<ExpenseCategoryModel> expenseCategories = _expenseCategoryService.GetAll();
+
+            IEnumerable<ExpenseCategoryModel> sortedExpenseCategories = expenseCategoryFilter switch
+            {
+                ExpenseCategoryFilter.None => expenseCategories,
+                ExpenseCategoryFilter.Name => expenseCategories.OrderBy(expenseCategory => expenseCategory.Name),
+                _ => throw new NotImplementedException()
+            };
+
+            if (byDescending)
+            {
+                return Ok(sortedExpenseCategories.Reverse());
+            }
+
+            return Ok(sortedExpenseCategories);
         }
 
         /// <summary>
