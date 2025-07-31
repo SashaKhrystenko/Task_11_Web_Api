@@ -6,6 +6,7 @@ using Microsoft.Extensions.Hosting;
 using System;
 using System.IO;
 using System.Reflection;
+using System.Text.Json.Serialization;
 using Task_11.Databases;
 using Task_11.Databases.Interfaces;
 using Task_11.Repositories;
@@ -55,7 +56,13 @@ namespace Task_11
             services.AddScoped<IIncomeCategoryService, IncomeCategoryService>();
             services.AddScoped<IIncomeService, IncomeService>();
 
-            services.AddControllers();
+            services
+                .AddControllers()
+                .AddJsonOptions(options =>
+                {
+                    options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter());
+                })
+             ;
 
             services.AddEndpointsApiExplorer();
             services.AddSwaggerGen(swagger =>

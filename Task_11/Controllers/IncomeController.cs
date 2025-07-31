@@ -55,7 +55,7 @@ namespace Task_11.Controllers
         [ProducesResponseType(typeof(IReadOnlyList<IncomeModel>), StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
         [HttpGet("get-sorted-incomes")]
-        public IActionResult GetSortedExpenses(IncomeFilter incomeFilter, bool byDescending)
+        public IActionResult GetSortedIncomes(IncomeFilter incomeFilter, bool byDescending)
         {
             IReadOnlyList<IncomeModel> incomes = _incomeService.GetAll();
 

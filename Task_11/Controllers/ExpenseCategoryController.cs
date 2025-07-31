@@ -47,7 +47,7 @@ namespace Task_11.Controllers
         [ProducesResponseType(typeof(IReadOnlyList<ExpenseCategoryModel>), StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
         [HttpGet("get-sorted-expense-categories")]
-        public IActionResult GetSortedExpenses(ExpenseCategoryFilter expenseCategoryFilter, bool byDescending)
+        public IActionResult GetSortedExpenseCategories(ExpenseCategoryFilter expenseCategoryFilter, bool byDescending)
         {
             IReadOnlyList<ExpenseCategoryModel> expenseCategories = _expenseCategoryService.GetAll();
 

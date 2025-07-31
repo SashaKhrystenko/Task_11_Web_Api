@@ -47,8 +47,8 @@ namespace Task_11.Controllers
         /// <response code="500">Internal server error.</response>
         [ProducesResponseType(typeof(IReadOnlyList<IncomeCategoryModel>), StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-        [HttpGet("get-sorted-expense-categories")]
-        public IActionResult GetSortedExpenses(IncomeCategoryFilter incomeCategoryFilter, bool byDescending)
+        [HttpGet("get-sorted-income-categories")]
+        public IActionResult GetSortedIncomeCategories(IncomeCategoryFilter incomeCategoryFilter, bool byDescending)
         {
             IReadOnlyList<IncomeCategoryModel> incomeCategories = _incomeCategoryService.GetAll();
 
