@@ -31,6 +31,18 @@ namespace Task_11.Services
             return _incomeCategoryMapper.GetModels(_incomeCategoryRepository.GetAll());
         }
 
+        public IncomeCategoryModel GetByIdOrDefault(Guid id)
+        {
+            IncomeCategoryEntity incomeCategory = _incomeCategoryRepository.FirstOrDefault(category => category.Id == id);
+
+            if (incomeCategory == null)
+            {
+                return null;
+            }
+
+            return _incomeCategoryMapper.GetModel(incomeCategory);
+        }
+
         public bool Exist(string categoryName)
         {
             if (string.IsNullOrWhiteSpace(categoryName))

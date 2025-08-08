@@ -1,0 +1,14 @@
+USE [master]
+GO
+
+CREATE DATABASE SelfFinanceApi
+GO
+
+USE SelfFinanceApi
+GO
+
+CREATE TABLE ApiClients(
+	Id UNIQUEIDENTIFIER PRIMARY KEY NOT NULL,
+	[Name] VARCHAR(225) NOT NULL,
+	[Secret] VARCHAR(225) NOT NULL  
+);

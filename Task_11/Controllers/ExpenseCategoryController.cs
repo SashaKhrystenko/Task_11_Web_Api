@@ -1,11 +1,17 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
 using System;
+using System.Collections.Generic;
+using System.Linq;
+using Task_11.Enums.SortFiters;
 using Task_11.Models;
 using Task_11.Services.Interfaces;
 
 namespace Task_11.Controllers
 {
     [Route("expense-categories")]
+    [Authorize]
     public class ExpenseCategoryController : ControllerBase
     {
         private readonly IExpenseCategoryService _expenseCategoryService;
@@ -25,11 +31,66 @@ namespace Task_11.Controllers
         /// </summary>
         /// <returns>A list of expense categories.</returns>
         /// <response code="200">Returns the list of expense categories.</response>
+        /// <response code="401">Client isn't authorized.</response>
         /// <response code="500">Internal server error.</response>
+        [ProducesResponseType(typeof(IReadOnlyList<ExpenseCategoryModel>), StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
         [HttpGet("get-all-expense-categories")]
         public IActionResult GetAllExpenseCategories()
         {
             return Ok(_expenseCategoryService.GetAll());
+        }
+
+        /// <summary>
+        /// Retrieves sorted expense categories.
+        /// </summary>
+        /// <returns>A list of sorted expense categories.</returns>
+        /// <response code="200">Returns the list of sorted expense categories.</response>4
+        /// <response code="401">Client isn't authorized.</response>
+        /// <response code="500">Internal server error.</response>
+        [ProducesResponseType(typeof(IReadOnlyList<ExpenseCategoryModel>), StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+        [HttpGet("get-sorted-expense-categories")]
+        public IActionResult GetSortedExpenseCategories(ExpenseCategoryFilter expenseCategoryFilter, bool byDescending)
+        {
+            IReadOnlyList<ExpenseCategoryModel> expenseCategories = _expenseCategoryService.GetAll();
+
+            IEnumerable<ExpenseCategoryModel> sortedExpenseCategories = expenseCategoryFilter switch
+            {
+                ExpenseCategoryFilter.None => expenseCategories,
+                ExpenseCategoryFilter.Name => expenseCategories.OrderBy(expenseCategory => expenseCategory.Name),
+                _ => throw new NotImplementedException()
+            };
+
+            if (byDescending)
+            {
+                return Ok(sortedExpenseCategories.Reverse());
+            }
+
+            return Ok(sortedExpenseCategories);
+        }
+
+        /// <summary>
+        /// Retrieves expense category by id.
+        /// </summary>
+        /// <returns>Returns expense category by id.</returns>
+        /// <response code="200">Returns expense category by id.</response>
+        /// <response code="400">Expense category with that id doesn't exist.</response>
+        /// <response code="401">Client isn't authorized.</response>
+        /// <response code="500">Internal server error.</response>
+        [ProducesResponseType(typeof(ExpenseCategoryModel), StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+        [HttpGet("get-expense-category-by-id")]
+        public IActionResult GetExpenseCategoryById(Guid id)
+        {
+            ExpenseCategoryModel expenseCategory = _expenseCategoryService.GetByIdOrDefault(id);
+
+            if (expenseCategory == null)
+            {
+                return BadRequest($"Expense category with '{id}' id doesn't exist.");
+            }
+
+            return Ok(expenseCategory);
         }
 
         /// <summary>
@@ -39,7 +100,11 @@ namespace Task_11.Controllers
         /// <returns>A success message if the category was added.</returns>
         /// <response code="200">The expense category was successfully added.</response>
         /// <response code="400">The name is null or white space.</response>
+        /// <response code="401">Client isn't authorized.</response>
         /// <response code="500">Internal server error.</response>
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
         [HttpPost("add-expense-category")]
         public IActionResult AddExpenseCategory([FromForm] string name)
         {
@@ -71,7 +136,11 @@ namespace Task_11.Controllers
         /// <returns>A success message if the category was updated.</returns>
         /// <response code="200">The expense category was successfully updated.</response>
         /// <response code="400">Enteread invalid data.</response>
+        /// <response code="401">Client isn't authorized.</response>
         /// <response code="500">Internal server error.</response>
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
         [HttpPatch("update-expense-category")]
         public IActionResult UpdateExpenseCategory([FromBody] ExpenseCategoryModel model)
         {
@@ -102,7 +171,11 @@ namespace Task_11.Controllers
         /// <returns>A success message if the category was deleted.</returns>
         /// <response code="200">The expense category was successfully deleted.</response>
         /// <response code="400">The model is null.</response>
+        /// <response code="401">Client isn't authorized.</response>
         /// <response code="500">Internal server error.</response>
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
         [HttpDelete("delete-expense-category")]
         public IActionResult DeleteExpenseCategory([FromBody] ExpenseCategoryModel model)
         {

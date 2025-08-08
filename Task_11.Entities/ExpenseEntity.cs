@@ -6,7 +6,7 @@ namespace Task_11.Entities
     {
         public Guid Id { get; set; }
         public DateOnly Date { get; set; }
-        public Guid ExpenseCategoryId { get; set; }
+        public Guid? ExpenseCategoryId { get; set; }
         public decimal Amount { get; set; }
 
         public ExpenseCategoryEntity ExpenseCategory { get; set; }

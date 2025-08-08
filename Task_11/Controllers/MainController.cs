@@ -1,11 +1,15 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
 using System;
+using System.Collections.Generic;
 using Task_11.Services.Interfaces;
 using Task_11.Structures;
 
 namespace Task_11.Controllers
 {
     [ApiController]
+    [Authorize]
     public class MainController : ControllerBase
     {
         private readonly IIncomeService _incomeService;
@@ -33,7 +37,10 @@ namespace Task_11.Controllers
         /// <param name="date">The date for which to generate the report.</param>
         /// <returns>A financial report containing incomes and expenses for the specified date.</returns>
         /// <response code="200">The daily financial report was successfully generated.</response>
+        /// <response code="401">Client isn't authorized.</response>
         /// <response code="500">Internal server error.</response>
+        [ProducesResponseType(typeof(FinancialReportResult), StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
         [HttpGet("get-daily-report")]
         public IActionResult GetDailyReport([FromQuery] DateOnly date)
         {
@@ -52,7 +59,10 @@ namespace Task_11.Controllers
         /// <param name="endDate">The end date of the report period.</param>
         /// <returns>A financial report containing incomes and expenses for the specified period.</returns>
         /// <response code="200">The financial report for the date range was successfully generated.</response>
+        /// <response code="401">Client isn't authorized.</response>
         /// <response code="500">Internal server error.</response>
+        [ProducesResponseType(typeof(IReadOnlyList<FinancialReportResult>), StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
         [HttpGet("get-date-period-report")]
         public IActionResult GetDatePeriodReport([FromQuery] DateOnly startDate, DateOnly endDate)
         {
