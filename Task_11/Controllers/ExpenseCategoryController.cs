@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using System;
 using System.Collections.Generic;
@@ -10,6 +11,7 @@ using Task_11.Services.Interfaces;
 namespace Task_11.Controllers
 {
     [Route("expense-categories")]
+    [Authorize]
     public class ExpenseCategoryController : ControllerBase
     {
         private readonly IExpenseCategoryService _expenseCategoryService;

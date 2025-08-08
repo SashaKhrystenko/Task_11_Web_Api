@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using System;
 using System.Collections.Generic;
@@ -8,6 +9,7 @@ using Task_11.Structures;
 namespace Task_11.Controllers
 {
     [ApiController]
+    [Authorize]
     public class MainController : ControllerBase
     {
         private readonly IIncomeService _incomeService;
