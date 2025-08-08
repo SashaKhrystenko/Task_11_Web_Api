@@ -39,6 +39,7 @@ namespace Task_11.Controllers
         /// </summary>
         /// <returns>A list of income records.</returns>
         /// <response code="200">Returns the list of incomes.</response>
+        /// <response code="401">Client isn't authorized.</response>
         /// <response code="500">Internal server error.</response>
         [ProducesResponseType(typeof(IReadOnlyList<IncomeModel>), StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
@@ -53,6 +54,7 @@ namespace Task_11.Controllers
         /// </summary>
         /// <returns>A list of sorted of income records.</returns>
         /// <response code="200">Returns the list of sorted incomes.</response>
+        /// <response code="401">Client isn't authorized.</response>
         /// <response code="500">Internal server error.</response>
         [ProducesResponseType(typeof(IReadOnlyList<IncomeModel>), StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
@@ -84,6 +86,7 @@ namespace Task_11.Controllers
         /// <returns>Returns income by id.</returns>
         /// <response code="200">Income by id.</response>
         /// <response code="400">Income with that id doesn't exist.</response>
+        /// <response code="401">Client isn't authorized.</response>
         /// <response code="500">Internal server error.</response>
         [ProducesResponseType(typeof(IncomeModel), StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
@@ -108,6 +111,7 @@ namespace Task_11.Controllers
         /// <returns>A success message if the income was added.</returns>
         /// <response code="200">The income was successfully added.</response>
         /// <response code="400">The model is null or invalid.</response>
+        /// <response code="401">Client isn't authorized.</response>
         /// <response code="500">Internal server error.</response>
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -150,6 +154,7 @@ namespace Task_11.Controllers
         /// <returns>A success message if the income was updated.</returns>
         /// <response code="200">The income was successfully updated.</response>
         /// <response code="400">The model is null or invalid.</response>
+        /// <response code="401">Client isn't authorized.</response>
         /// <response code="500">Internal server error.</response>
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -189,6 +194,7 @@ namespace Task_11.Controllers
         /// <returns>A success message if the income was deleted.</returns>
         /// <response code="200">The income was successfully deleted.</response>
         /// <response code="400">The model is null or invalid.</response>
+        /// <response code="401">Client isn't authorized.</response>
         /// <response code="500">Internal server error.</response>
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]

@@ -37,6 +37,7 @@ namespace Task_11.Controllers
         /// <param name="date">The date for which to generate the report.</param>
         /// <returns>A financial report containing incomes and expenses for the specified date.</returns>
         /// <response code="200">The daily financial report was successfully generated.</response>
+        /// <response code="401">Client isn't authorized.</response>
         /// <response code="500">Internal server error.</response>
         [ProducesResponseType(typeof(FinancialReportResult), StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
@@ -58,6 +59,7 @@ namespace Task_11.Controllers
         /// <param name="endDate">The end date of the report period.</param>
         /// <returns>A financial report containing incomes and expenses for the specified period.</returns>
         /// <response code="200">The financial report for the date range was successfully generated.</response>
+        /// <response code="401">Client isn't authorized.</response>
         /// <response code="500">Internal server error.</response>
         [ProducesResponseType(typeof(IReadOnlyList<FinancialReportResult>), StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]

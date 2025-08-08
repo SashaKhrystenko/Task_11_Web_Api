@@ -32,6 +32,7 @@ namespace Task_11.Controllers
         /// </summary>
         /// <returns>A list of income categories.</returns>
         /// <response code="200">Returns the list of income categories.</response>
+        /// <response code="401">Client isn't authorized.</response>
         /// <response code="500">Internal server error.</response>
         [ProducesResponseType(typeof(IReadOnlyList<IncomeCategoryModel>), StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
@@ -46,6 +47,7 @@ namespace Task_11.Controllers
         /// </summary>
         /// <returns>A list of sorted expense categories.</returns>
         /// <response code="200">Returns the list of sorted expense categories.</response>
+        /// <response code="401">Client isn't authorized.</response>
         /// <response code="500">Internal server error.</response>
         [ProducesResponseType(typeof(IReadOnlyList<IncomeCategoryModel>), StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
@@ -75,6 +77,7 @@ namespace Task_11.Controllers
         /// <returns>Returns income category by id.</returns>
         /// <response code="200">Returns income category by id.</response>
         /// <response code="400">Income category with that id doesn't exist.</response>
+        /// <response code="401">Client isn't authorized.</response>
         /// <response code="500">Internal server error.</response>
         [ProducesResponseType(typeof(IncomeCategoryModel), StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
@@ -98,6 +101,7 @@ namespace Task_11.Controllers
         /// <returns>A success message if the category was added.</returns>
         /// <response code="200">The income category was successfully added.</response>
         /// <response code="400">Entered invalid data</response>
+        /// <response code="401">Client isn't authorized.</response>
         /// <response code="500">Internal server error.</response>
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -133,6 +137,7 @@ namespace Task_11.Controllers
         /// <returns>A success message if the category was updated.</returns>
         /// <response code="200">The income category was successfully updated.</response>
         /// <response code="400">The model is null or invalid.</response>
+        /// <response code="401">Client isn't authorized.</response>
         /// <response code="500">Internal server error.</response>
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -167,6 +172,7 @@ namespace Task_11.Controllers
         /// <returns>A success message if the category was deleted.</returns>
         /// <response code="200">The income category was successfully deleted.</response>
         /// <response code="400">The model is null.</response>
+        /// <response code="401">Client isn't authorized.</response>
         /// <response code="500">Internal server error.</response>
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]

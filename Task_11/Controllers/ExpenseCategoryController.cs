@@ -31,6 +31,7 @@ namespace Task_11.Controllers
         /// </summary>
         /// <returns>A list of expense categories.</returns>
         /// <response code="200">Returns the list of expense categories.</response>
+        /// <response code="401">Client isn't authorized.</response>
         /// <response code="500">Internal server error.</response>
         [ProducesResponseType(typeof(IReadOnlyList<ExpenseCategoryModel>), StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
@@ -44,7 +45,8 @@ namespace Task_11.Controllers
         /// Retrieves sorted expense categories.
         /// </summary>
         /// <returns>A list of sorted expense categories.</returns>
-        /// <response code="200">Returns the list of sorted expense categories.</response>
+        /// <response code="200">Returns the list of sorted expense categories.</response>4
+        /// <response code="401">Client isn't authorized.</response>
         /// <response code="500">Internal server error.</response>
         [ProducesResponseType(typeof(IReadOnlyList<ExpenseCategoryModel>), StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
@@ -74,6 +76,7 @@ namespace Task_11.Controllers
         /// <returns>Returns expense category by id.</returns>
         /// <response code="200">Returns expense category by id.</response>
         /// <response code="400">Expense category with that id doesn't exist.</response>
+        /// <response code="401">Client isn't authorized.</response>
         /// <response code="500">Internal server error.</response>
         [ProducesResponseType(typeof(ExpenseCategoryModel), StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
@@ -97,6 +100,7 @@ namespace Task_11.Controllers
         /// <returns>A success message if the category was added.</returns>
         /// <response code="200">The expense category was successfully added.</response>
         /// <response code="400">The name is null or white space.</response>
+        /// <response code="401">Client isn't authorized.</response>
         /// <response code="500">Internal server error.</response>
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -132,6 +136,7 @@ namespace Task_11.Controllers
         /// <returns>A success message if the category was updated.</returns>
         /// <response code="200">The expense category was successfully updated.</response>
         /// <response code="400">Enteread invalid data.</response>
+        /// <response code="401">Client isn't authorized.</response>
         /// <response code="500">Internal server error.</response>
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -166,6 +171,7 @@ namespace Task_11.Controllers
         /// <returns>A success message if the category was deleted.</returns>
         /// <response code="200">The expense category was successfully deleted.</response>
         /// <response code="400">The model is null.</response>
+        /// <response code="401">Client isn't authorized.</response>
         /// <response code="500">Internal server error.</response>
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]

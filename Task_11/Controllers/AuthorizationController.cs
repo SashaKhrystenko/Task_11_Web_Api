@@ -33,11 +33,29 @@ namespace Task_11.Controllers
             _configuration = configuration;
         }
 
+        /// <summary>
+        /// Genetete authorization token.
+        /// </summary>
+        /// <returns>An authorization token.</returns>
+        /// <response code="200">Returns authorization token.</response>
+        /// <response code="400">Client name or pasword is null or white space.</response>
+        /// <response code="401">Client name or pasword is invalid.</response>
+        /// <response code="500">Internal server error.</response>
         [HttpGet("/login")]
-        public IActionResult Login(string userName, string password)
+        public IActionResult Login(string clientName, string password)
         {
+            if (string.IsNullOrWhiteSpace(clientName))
+            {
+                return BadRequest($"{nameof(clientName)} is null or white space.");
+            }
+
+            if (string.IsNullOrWhiteSpace(password))
+            {
+                return BadRequest($"{nameof(password)} is null or white space.");
+            }
+
             ApiClientEntity apiClient = _selfFinanceApiDbContext.ApiClients.FirstOrDefault(client =>
-                client.Name == userName && client.Secret == password
+                client.Name == clientName && client.Secret == password
             );
 
             if (apiClient == null)
@@ -45,7 +63,7 @@ namespace Task_11.Controllers
                 return Unauthorized();
             }
 
-            string token = GenerateJwtToken(userName);
+            string token = GenerateJwtToken(clientName);
 
             return Ok(token);
         }
