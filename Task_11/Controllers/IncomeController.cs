@@ -42,6 +42,7 @@ namespace Task_11.Controllers
         /// <response code="401">Client isn't authorized.</response>
         /// <response code="500">Internal server error.</response>
         [ProducesResponseType(typeof(IReadOnlyList<IncomeModel>), StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
         [HttpGet("get-all-incomes")]
         public IActionResult GetAllIncomes()
@@ -57,6 +58,7 @@ namespace Task_11.Controllers
         /// <response code="401">Client isn't authorized.</response>
         /// <response code="500">Internal server error.</response>
         [ProducesResponseType(typeof(IReadOnlyList<IncomeModel>), StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
         [HttpGet("get-sorted-incomes")]
         public IActionResult GetSortedIncomes(IncomeFilter incomeFilter, bool byDescending)
@@ -89,6 +91,8 @@ namespace Task_11.Controllers
         /// <response code="401">Client isn't authorized.</response>
         /// <response code="500">Internal server error.</response>
         [ProducesResponseType(typeof(IncomeModel), StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
         [HttpGet("get-income-by-id")]
         public IActionResult GetIncomeById(Guid id)
@@ -115,6 +119,7 @@ namespace Task_11.Controllers
         /// <response code="500">Internal server error.</response>
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
         [HttpPost("add-income")]
         public IActionResult AddIncome([FromForm] string category, decimal amount)
@@ -158,6 +163,7 @@ namespace Task_11.Controllers
         /// <response code="500">Internal server error.</response>
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
         [HttpPatch("update-income")]
         public IActionResult UpdateIncome([FromBody] IncomeModel model)
@@ -190,7 +196,7 @@ namespace Task_11.Controllers
         /// <summary>
         /// Deletes an income record.
         /// </summary>
-        /// <param name="model">The income model to delete.</param>
+        /// <param name="id">The id of income model to delete.</param>
         /// <returns>A success message if the income was deleted.</returns>
         /// <response code="200">The income was successfully deleted.</response>
         /// <response code="400">The model is null or invalid.</response>
@@ -198,16 +204,17 @@ namespace Task_11.Controllers
         /// <response code="500">Internal server error.</response>
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-        [HttpDelete("delete-income")]
-        public IActionResult DeleteIncome([FromBody] IncomeModel model)
+        [HttpDelete("delete-income/{id:guid}")]
+        public IActionResult DeleteIncome(Guid id)
         {
-            if (model == null)
+            if (id == default)
             {
-                return BadRequest($"{nameof(model)} is null.");
+                return BadRequest($"{nameof(id)} is default.");
             }
 
-            _incomeService.Delete(model);
+            _incomeService.DeleteById(id);
 
             return Ok("Income was deleted.");
         }

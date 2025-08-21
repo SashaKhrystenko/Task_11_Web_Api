@@ -12,6 +12,6 @@ namespace Task_11.Services.Interfaces
         public ExpenseModel GetByIdOrDefault(Guid id);
         public void Add(ExpenseModel expenseModel);
         public void Update(ExpenseModel expenseModel);
-        public void Delete(ExpenseModel expenseModel);
+        public void DeleteById(Guid id);
     }
 }

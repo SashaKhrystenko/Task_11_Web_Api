@@ -88,14 +88,14 @@ namespace Task_11.Services
             _incomeRepository.Add(_incomeMapper.GetEntity(incomeModel, categoryEntity));
         }
 
-        public void Delete(IncomeModel incomeModel)
+        public void DeleteById(Guid id)
         {
-            if (incomeModel == null)
+            if (id == default)
             {
-                throw new ArgumentNullException(nameof(incomeModel), $"{nameof(incomeModel)} is null.");
+                throw new ArgumentException($"{nameof(id)} is null.", nameof(id));
             }
 
-            IncomeEntity incomeEntity = _incomeRepository.FirstOrDefault(income => income.Id == incomeModel.Id, includeAdditionalData: false);
+            IncomeEntity incomeEntity = _incomeRepository.FirstOrDefault(income => income.Id == id, includeAdditionalData: false);
 
             if (incomeEntity == null)
             {

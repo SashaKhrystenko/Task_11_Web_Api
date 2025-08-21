@@ -63,18 +63,18 @@ namespace Task_11.Services
             _expenseCategoryRepository.Add(_expenseCategoryMapper.GetEntity(expenseCategoryModel));
         }
 
-        public void Delete(ExpenseCategoryModel expenseCategoryModel)
+        public void DeleteById(Guid id)
         {
-            if (expenseCategoryModel == null)
+            if (id == default)
             {
-                throw new ArgumentNullException(nameof(expenseCategoryModel), $"{nameof(expenseCategoryModel)} is null.");
+                throw new ArgumentException($"{nameof(id)} is default.", nameof(id));
             }
 
-            ExpenseCategoryEntity expenseCategoryEntity = _expenseCategoryRepository.FirstOrDefault(entity => entity.Id == expenseCategoryModel.Id);
+            ExpenseCategoryEntity expenseCategoryEntity = _expenseCategoryRepository.FirstOrDefault(entity => entity.Id == id);
 
             if (expenseCategoryEntity == null)
             {
-                throw new EntityNotFoundException($"Expense category '{expenseCategoryModel.Name}' doesn't exist.");
+                throw new EntityNotFoundException($"Expense category '{id}' doesn't exist.");
             }
 
             _expenseCategoryRepository.Delete(expenseCategoryEntity);

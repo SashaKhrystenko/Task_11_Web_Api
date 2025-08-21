@@ -42,6 +42,7 @@ namespace Task_11.Controllers
         /// <response code="401">Client isn't authorized.</response>
         /// <response code="500">Internal server error.</response>
         [ProducesResponseType(typeof(IReadOnlyList<ExpenseModel>), StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
         [HttpGet("get-all-expenses")]
         public IActionResult GetAllExpenses()
@@ -57,6 +58,7 @@ namespace Task_11.Controllers
         /// <response code="401">Client isn't authorized.</response>
         /// <response code="500">Internal server error.</response>
         [ProducesResponseType(typeof(IReadOnlyList<ExpenseModel>), StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
         [HttpGet("get-sorted-expenses")]
         public IActionResult GetSortedExpenses(ExpenseFilter expenseFilter, bool byDescending)
@@ -89,6 +91,7 @@ namespace Task_11.Controllers
         /// <response code="401">Client isn't authorized.</response>
         /// <response code="500">Internal server error.</response>
         [ProducesResponseType(typeof(ExpenseModel), StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
         [HttpGet("get-expense-by-id")]
         public IActionResult GetExpenseById(Guid id)
@@ -116,9 +119,10 @@ namespace Task_11.Controllers
         [Authorize]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
         [HttpPost("add-expense")]
-        public IActionResult AddExpense([FromForm] string category, decimal amount)
+        public IActionResult AddExpense([FromForm] string category, [FromForm] decimal amount)
         {
             if (string.IsNullOrWhiteSpace(category))
             {
@@ -159,6 +163,7 @@ namespace Task_11.Controllers
         /// <response code="500">Internal server error.</response>
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
         [HttpPatch("update-expense")]
         public IActionResult UpdateExpense([FromBody] ExpenseModel model)
@@ -191,7 +196,7 @@ namespace Task_11.Controllers
         /// <summary>
         /// Deletes an expense.
         /// </summary>
-        /// <param name="model">The expense model to delete.</param>
+        /// <param name="id">The expense id to delete.</param>
         /// <returns>A success message if the expense was deleted.</returns>
         /// <response code="200">The expense was successfully deleted.</response>
         /// <response code="400">The model is null.</response>
@@ -199,16 +204,17 @@ namespace Task_11.Controllers
         /// <response code="500">Internal server error.</response>
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-        [HttpDelete("delete-expense")]
-        public IActionResult DeleteExpense([FromBody] ExpenseModel model)
+        [HttpDelete("delete-expense/{id:Guid}")]
+        public IActionResult DeleteExpense(Guid id)
         {
-            if (model == null)
+            if (id == default)
             {
-                return BadRequest($"{nameof(model)} is null.");
+                return BadRequest($"{nameof(id)} is default.");
             }
 
-            _expenseService.Delete(model);
+            _expenseService.DeleteById(id);
 
             return Ok("Expense was deleted.");
         }

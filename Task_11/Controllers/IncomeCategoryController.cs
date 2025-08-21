@@ -35,6 +35,7 @@ namespace Task_11.Controllers
         /// <response code="401">Client isn't authorized.</response>
         /// <response code="500">Internal server error.</response>
         [ProducesResponseType(typeof(IReadOnlyList<IncomeCategoryModel>), StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
         [HttpGet("get-all-income-categories")]
         public IActionResult GetAllExpenseCategories()
@@ -50,6 +51,7 @@ namespace Task_11.Controllers
         /// <response code="401">Client isn't authorized.</response>
         /// <response code="500">Internal server error.</response>
         [ProducesResponseType(typeof(IReadOnlyList<IncomeCategoryModel>), StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
         [HttpGet("get-sorted-income-categories")]
         public IActionResult GetSortedIncomeCategories(IncomeCategoryFilter incomeCategoryFilter, bool byDescending)
@@ -80,6 +82,8 @@ namespace Task_11.Controllers
         /// <response code="401">Client isn't authorized.</response>
         /// <response code="500">Internal server error.</response>
         [ProducesResponseType(typeof(IncomeCategoryModel), StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
         [HttpGet("get-income-category-by-id")]
         public IActionResult GetIncomeCategoryById(Guid id)
@@ -105,6 +109,7 @@ namespace Task_11.Controllers
         /// <response code="500">Internal server error.</response>
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
         [HttpPost("add-income-category")]
         public IActionResult AddExpenseCategory([FromForm] string name)
@@ -141,6 +146,7 @@ namespace Task_11.Controllers
         /// <response code="500">Internal server error.</response>
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
         [HttpPatch("update-income-category")]
         public IActionResult UpdateExpenseCategory([FromBody] IncomeCategoryModel model)
@@ -168,7 +174,7 @@ namespace Task_11.Controllers
         /// <summary>
         /// Deletes an income category.
         /// </summary>
-        /// <param name="model">The income category model to delete.</param>
+        /// <param name="id">The id of income category model to delete.</param>
         /// <returns>A success message if the category was deleted.</returns>
         /// <response code="200">The income category was successfully deleted.</response>
         /// <response code="400">The model is null.</response>
@@ -176,16 +182,17 @@ namespace Task_11.Controllers
         /// <response code="500">Internal server error.</response>
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-        [HttpDelete("delete-income-category")]
-        public IActionResult DeleteExpenseCategory([FromBody] IncomeCategoryModel model)
+        [HttpDelete("delete-income-category/{id:guid}")]
+        public IActionResult DeleteExpenseCategory(Guid id)
         {
-            if (model == null)
+            if (id == default)
             {
-                return BadRequest($"{nameof(model)} is null.");
+                return BadRequest($"{nameof(id)} is default.");
             }
 
-            _incomeCategoryService.Delete(model);
+            _incomeCategoryService.DeleteById(id);
 
             return Ok("Income category was deleted");
         }

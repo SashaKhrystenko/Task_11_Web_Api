@@ -34,6 +34,7 @@ namespace Task_11.Controllers
         /// <response code="401">Client isn't authorized.</response>
         /// <response code="500">Internal server error.</response>
         [ProducesResponseType(typeof(IReadOnlyList<ExpenseCategoryModel>), StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
         [HttpGet("get-all-expense-categories")]
         public IActionResult GetAllExpenseCategories()
@@ -49,6 +50,7 @@ namespace Task_11.Controllers
         /// <response code="401">Client isn't authorized.</response>
         /// <response code="500">Internal server error.</response>
         [ProducesResponseType(typeof(IReadOnlyList<ExpenseCategoryModel>), StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
         [HttpGet("get-sorted-expense-categories")]
         public IActionResult GetSortedExpenseCategories(ExpenseCategoryFilter expenseCategoryFilter, bool byDescending)
@@ -79,6 +81,8 @@ namespace Task_11.Controllers
         /// <response code="401">Client isn't authorized.</response>
         /// <response code="500">Internal server error.</response>
         [ProducesResponseType(typeof(ExpenseCategoryModel), StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
         [HttpGet("get-expense-category-by-id")]
         public IActionResult GetExpenseCategoryById(Guid id)
@@ -104,6 +108,7 @@ namespace Task_11.Controllers
         /// <response code="500">Internal server error.</response>
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
         [HttpPost("add-expense-category")]
         public IActionResult AddExpenseCategory([FromForm] string name)
@@ -140,6 +145,7 @@ namespace Task_11.Controllers
         /// <response code="500">Internal server error.</response>
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
         [HttpPatch("update-expense-category")]
         public IActionResult UpdateExpenseCategory([FromBody] ExpenseCategoryModel model)
@@ -167,24 +173,25 @@ namespace Task_11.Controllers
         /// <summary>
         /// Deletes an expense category.
         /// </summary>
-        /// <param name="model">The expense category model to delete.</param>
+        /// <param name="id">The id of expense category model to delete.</param>
         /// <returns>A success message if the category was deleted.</returns>
         /// <response code="200">The expense category was successfully deleted.</response>
-        /// <response code="400">The model is null.</response>
+        /// <response code="400">The id is default.</response>
         /// <response code="401">Client isn't authorized.</response>
         /// <response code="500">Internal server error.</response>
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-        [HttpDelete("delete-expense-category")]
-        public IActionResult DeleteExpenseCategory([FromBody] ExpenseCategoryModel model)
+        [HttpDelete("delete-expense-category/{id:guid}")]
+        public IActionResult DeleteExpenseCategory(Guid id)
         {
-            if (model == null)
+            if (id == default)
             {
-                return BadRequest($"{nameof(model)} is null.");
+                return BadRequest($"{nameof(id)} is default.");
             }
 
-            _expenseCategoryService.Delete(model);
+            _expenseCategoryService.DeleteById(id);
 
             return Ok("Expense category was deleted");
         }

@@ -11,6 +11,6 @@ namespace Task_11.Services.Interfaces
         public bool Exist(string categoryName);
         public void Add(IncomeCategoryModel incomeCategoryModel);
         public void Update(IncomeCategoryModel incomeCategoryModel);
-        public void Delete(IncomeCategoryModel incomeCategoryModel);
+        public void DeleteById(Guid id);
     }
 }

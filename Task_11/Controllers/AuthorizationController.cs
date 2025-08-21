@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Configuration;
 using Microsoft.IdentityModel.Tokens;
 using System;
@@ -11,7 +12,6 @@ using Task_11.Entities;
 
 namespace Task_11.Controllers
 {
-    [Route("/authorization")]
     public class AuthorizationController : ControllerBase
     {
         private readonly ISelfFinanceApiDbContext _selfFinanceApiDbContext;
@@ -41,6 +41,10 @@ namespace Task_11.Controllers
         /// <response code="400">Client name or pasword is null or white space.</response>
         /// <response code="401">Client name or pasword is invalid.</response>
         /// <response code="500">Internal server error.</response>
+        [ProducesResponseType(typeof(string), StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
         [HttpGet("/login")]
         public IActionResult Login(string clientName, string password)
         {
@@ -60,7 +64,7 @@ namespace Task_11.Controllers
 
             if (apiClient == null)
             {
-                return Unauthorized();
+                return Unauthorized("Login or password is wrong.");
             }
 
             string token = GenerateJwtToken(clientName);

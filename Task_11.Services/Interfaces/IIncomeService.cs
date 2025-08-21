@@ -12,6 +12,6 @@ namespace Task_11.Services.Interfaces
         public IncomeModel GetByIdOrDefault(Guid id);
         public void Add(IncomeModel incomeModel);
         public void Update(IncomeModel incomeModel);
-        public void Delete(IncomeModel incomeModel);
+        public void DeleteById(Guid id);
     }
 }

@@ -63,18 +63,18 @@ namespace Task_11.Services
             _incomeCategoryRepository.Add(_incomeCategoryMapper.GetEntity(incomeCategoryModel));
         }
 
-        public void Delete(IncomeCategoryModel incomeCategoryModel)
+        public void DeleteById(Guid id)
         {
-            if (incomeCategoryModel == null)
+            if (id == default)
             {
-                throw new ArgumentNullException(nameof(incomeCategoryModel), $"{nameof(incomeCategoryModel)} is null.");
+                throw new ArgumentException($"{nameof(id)} is default.", nameof(id));
             }
 
-            IncomeCategoryEntity incomeCategoryEntity = _incomeCategoryRepository.FirstOrDefault(entity => entity.Id == incomeCategoryModel.Id);
+            IncomeCategoryEntity incomeCategoryEntity = _incomeCategoryRepository.FirstOrDefault(entity => entity.Id == id);
 
             if (incomeCategoryEntity == null)
             {
-                throw new EntityNotFoundException($"Income category '{incomeCategoryEntity.Name}' doesn't exist.");
+                throw new EntityNotFoundException($"Income category '{id}' doesn't exist.");
             }
 
             _incomeCategoryRepository.Delete(incomeCategoryEntity);

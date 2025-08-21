@@ -90,14 +90,14 @@ namespace Task_11.Services
             _expenseRepository.Add(_expenseMapper.GetEntity(expenseModel, expenseCategoryEntity));
         }
 
-        public void Delete(ExpenseModel expenseModel)
+        public void DeleteById(Guid id)
         {
-            if (expenseModel == null)
+            if (id == default)
             {
-                throw new ArgumentNullException(nameof(expenseModel), $"{nameof(expenseModel)} is null.");
+                throw new ArgumentException($"{nameof(id)} is default.", nameof(id));
             }
 
-            ExpenseEntity expenseEntity = _expenseRepository.FirstOrDefault(expense => expense.Id == expenseModel.Id, includeAdditionalData: false);
+            ExpenseEntity expenseEntity = _expenseRepository.FirstOrDefault(expense => expense.Id == id, includeAdditionalData: false);
 
             if (expenseEntity == null)
             {
